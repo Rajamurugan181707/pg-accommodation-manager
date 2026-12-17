@@ -2,3 +2,6 @@ out/
 *.class
 sources.txt
 .DS_Store
+.env
+.env.*
+!.env.example
