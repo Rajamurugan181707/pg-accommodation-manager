@@ -5,37 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PG Manager</title>
 <meta name="description" content="PG Accommodation Management System: a Java, JDBC and MySQL app for running a PG hostel. Rooms, tenants, rent and mess. II CSE mini project.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;800&display=swap">
 <style>
 :root{
-  --bg:#0E0A2A; --bg2:#140F36; --panel:#1B1544; --panel2:#241C57; --raise:#2D2468;
-  --line:#332A70; --line2:#5244A6;
-  --ink:#FFFFFF; --dark:#120A2A;
-  --azure:#4C8DFF; --blue:#3D5BFF; --violet:#9B5CFF; --magenta:#FF4FB8; --amber:#FFA62B;
-  --cyan:#2EE6D6; --gold:#FFD84D; --steel:#7B72B8;
-  --g1:linear-gradient(135deg,#3D5BFF,#8A3FFC);
-  --g2:linear-gradient(135deg,#8A3FFC,#D8338F);
-  --g3:linear-gradient(135deg,#0E8FA3,#3D5BFF);
-  --g4:linear-gradient(135deg,#E0601A,#C2307A);
-  --rainbow:linear-gradient(90deg,#3D5BFF,#FF4FB8,#FFA62B);
-  --sans:"Avenir Next","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --bg:#061418; --bg2:#0A1C21; --panel:#0F252B; --panel2:#153038; --raise:#1B3D46;
+  --line:#21444D; --line2:#2F6B78;
+  --ink:#FFFFFF; --dark:#04141A;
+  --azure:#38BDF8; --blue:#0E7490; --violet:#14B8A6; --magenta:#FB7185; --amber:#FFA62B;
+  --cyan:#2EE6D6; --gold:#FFD84D; --steel:#5E8C96;
+  --g1:linear-gradient(135deg,#0E7490,#0F766E);
+  --g2:linear-gradient(135deg,#0F766E,#BE123C);
+  --g3:linear-gradient(135deg,#0E8FA3,#0E7490);
+  --g4:linear-gradient(135deg,#E0601A,#BE123C);
+  --rainbow:linear-gradient(90deg,#0E7490,#FB7185,#FFA62B);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope","Avenir Next","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html:not(.lenis){scroll-behavior:smooth}
 body{margin:0;background:
-  radial-gradient(900px 500px at 85% -5%,rgba(155,92,255,.35),transparent 60%),
-  radial-gradient(800px 500px at -10% 20%,rgba(61,91,255,.30),transparent 60%),
-  radial-gradient(700px 500px at 60% 110%,rgba(255,79,184,.22),transparent 60%),
+  radial-gradient(900px 500px at 85% -5%,rgba(20,184,166,.35),transparent 60%),
+  radial-gradient(800px 500px at -10% 20%,rgba(14,116,144,.30),transparent 60%),
+  radial-gradient(700px 500px at 60% 110%,rgba(251,113,133,.22),transparent 60%),
   var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
 img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:10;background:rgba(14,10,42,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;background:rgba(6,20,24,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:64px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:18px}
-.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#FF4FB8,#3D5BFF);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#FB7185,#0E7490);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative}
 .mark::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:3px;border-radius:2px;background:var(--gold)}
 .top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
 .top nav a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:9px;white-space:nowrap}
@@ -44,10 +47,10 @@ img{max-width:100%;display:block}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:800;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:12px;border:1px solid transparent;cursor:pointer}
 .btn svg{width:18px;height:18px}
-.btn.primary{background:linear-gradient(135deg,#4361FF,#9B3FFC);box-shadow:0 10px 30px rgba(110,70,255,.45)}
+.btn.primary{background:linear-gradient(135deg,#0E7490,#0F766E);box-shadow:0 10px 30px rgba(14,116,144,.45)}
 .btn.primary:hover{filter:brightness(1.12)}
 .btn.ghost{background:var(--raise);border-color:var(--line2)}
-.btn.ghost:hover{border-color:var(--steel);background:#263646}
+.btn.ghost:hover{border-color:var(--steel);background:#245059}
 
 /* hero */
 .hero{padding-top:64px;padding-bottom:28px}
@@ -61,7 +64,7 @@ h1::after{content:"";display:block;width:140px;height:6px;border-radius:6px;back
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .fact{font-family:var(--mono);font-size:13px;font-weight:700;border-radius:99px;padding:6px 12px}
 .fact:nth-child(1){background:var(--g1)} .fact:nth-child(2){background:var(--g2)} .fact:nth-child(3){background:var(--g3)} .fact:nth-child(4){background:var(--g4)} .fact:nth-child(5){background:linear-gradient(135deg,#B8860B,#E0601A)}
-.shot{margin-top:40px;border-radius:18px;overflow:hidden;background:var(--panel);padding:3px;background:var(--rainbow);box-shadow:0 30px 90px rgba(120,60,255,.45)}
+.shot{margin-top:40px;border-radius:18px;overflow:hidden;background:var(--panel);padding:3px;background:var(--rainbow);box-shadow:0 30px 90px rgba(14,116,144,.45)}
 .shot img{border-radius:15px}
 .shot img{width:100%}
 
@@ -105,14 +108,14 @@ figcaption b{display:block;font-size:16px}
 /* steps */
 .steps{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.num{width:38px;height:38px;border-radius:50%;background:var(--g2);display:grid;place-items:center;font-weight:800;font-family:var(--mono);box-shadow:0 6px 18px rgba(216,51,143,.4)}
+.num{width:38px;height:38px;border-radius:50%;background:var(--g2);display:grid;place-items:center;font-weight:800;font-family:var(--mono);box-shadow:0 6px 18px rgba(14,116,144,.4)}
 .step:nth-child(1) .num{background:var(--g1)} .step:nth-child(3) .num{background:var(--g3)} .step:nth-child(4) .num{background:var(--g4)}
 .step h3{margin:4px 0 6px;font-size:18px}
 .step > div{min-width:0}
 .step .inline{word-break:break-all}
 .code{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:10px 10px 10px 14px;margin-top:8px}
 .code code{font-family:var(--mono);font-size:14px;overflow-x:auto;white-space:nowrap;flex:1;min-width:0}
-.copy{font-family:var(--sans);font-weight:800;font-size:13px;background:linear-gradient(135deg,#4361FF,#9B3FFC);border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+.copy{font-family:var(--sans);font-weight:800;font-size:13px;background:linear-gradient(135deg,#0E7490,#0F766E);border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
 .copy:hover{border-color:var(--steel)}
 
 /* legend of states */
@@ -139,6 +142,74 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   .btn{width:100%;justify-content:center}
 }
 
+/* ---- night register: quiet glass chrome, one gold accent, Vanta behind the hero ---- */
+body{background:radial-gradient(900px 600px at 80% 0,rgba(15,118,110,.28),transparent 65%),var(--bg);background-attachment:fixed}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(38px,6.4vw,68px);max-width:15ch}
+h1::after,h2::after{width:56px;height:3px;background:var(--gold)}
+section{padding:80px 0;scroll-margin-top:64px}
+.hero-band{position:relative;isolation:isolate}
+#vanta{position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero h1,.hero .lede{text-shadow:0 2px 18px rgba(6,20,24,.95)}
+.kicker{margin:0;font-weight:600;font-size:15px}
+.top{background:rgba(6,20,24,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom-color:rgba(255,255,255,.1)}
+.btn{transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue);box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.facts{gap:8px 26px}
+.facts .fact:nth-child(n){background:none;border-radius:0;padding:4px 0;border-bottom:2px solid var(--gold)}
+.shot{padding:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.5);
+  transform:perspective(1400px) rotateX(var(--tilt,0deg));transform-origin:50% 0}
+.shot img{border-radius:12px}
+.card,.step,figure,#inside .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#features .card:nth-child(n){background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#features .card::before{display:none}
+#features .ico{background:transparent;border:2px solid var(--azure)}
+#features .card:nth-child(2) .ico{border-color:var(--magenta)}
+#features .card:nth-child(3) .ico{border-color:var(--cyan)}
+#features .card:nth-child(4) .ico{border-color:var(--gold)}
+.table,.table tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.table th{background:rgba(255,255,255,.08);border-bottom:2px solid var(--gold);text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:14px}
+.num,.step:nth-child(n) .num{background:transparent;border:2px solid var(--gold);box-shadow:none}
+.copy{background:var(--blue)}
+figure:hover{border-color:var(--gold)}
+footer{border-top:1px solid rgba(255,255,255,.12);border-image:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html:not(.lenis){scroll-behavior:auto}}
+
+/* ---- 3D glass, depth and page transitions ---- */
+html,body{overflow-x:clip}
+.mark{background:var(--blue)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(28% 28% at 20% 30%,rgba(14,116,144,.38),transparent 70%),radial-gradient(24% 24% at 80% 55%,rgba(20,184,166,.3),transparent 70%),radial-gradient(20% 20% at 45% 85%,rgba(46,230,214,.18),transparent 70%)}
+.card,figure,.step{position:relative;backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.3)}
+#features .card:nth-child(n){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.3)}
+.card::after,figure::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 60%)}
+.card:hover::after,figure:hover::after{opacity:1}
+.tilt,figure.tilt:hover{transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .6s}
+.tilt.pre{--ty:48px;--rx:16deg;opacity:0}
+/* a room in glass, turning slowly beside the headline */
+.room{position:absolute;right:max(24px,calc(50% - 540px));top:150px;width:170px;height:170px;perspective:800px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:turn 22s linear infinite}
+.cube i{position:absolute;inset:0;border-radius:18px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 55%,rgba(56,189,248,.14))}
+.cube i:nth-child(1){transform:translateZ(85px)} .cube i:nth-child(2){transform:rotateY(180deg) translateZ(85px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(85px)} .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(85px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(85px)} .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(85px)}
+.cube i:nth-child(-n+4)::after{content:"";position:absolute;left:30px;right:30px;bottom:38px;height:42px;border-radius:8px;background:var(--gold);opacity:.85}
+.cube i:nth-child(-n+4)::before{content:"";position:absolute;left:40px;bottom:68px;width:30px;height:18px;border-radius:5px;background:#fff;z-index:1}
+@keyframes turn{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+@media (max-width:1020px){.room{display:none}}
+/* page transition between sections */
+::view-transition-old(root){animation:pg-out .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:pg-in .5s .12s cubic-bezier(.16,1,.3,1) both}
+@keyframes pg-out{to{opacity:0;transform:perspective(1400px) translateZ(-160px) rotateX(6deg)}}
+@keyframes pg-in{from{opacity:0;transform:perspective(1400px) translateY(60px) rotateX(-10deg)}}
+@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-18deg) rotateY(30deg)}}
+
 /* every glyph white; dark only on the bright azure fill */
 body, body *{color:#FFFFFF !important}
 svg text{fill:#FFFFFF !important}
@@ -161,8 +232,11 @@ svg text{fill:#FFFFFF !important}
 </header>
 
 <main id="top">
+  <div class="hero-band">
+  <div id="vanta" aria-hidden="true"></div>
+  <div class="room" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="wrap hero">
-    <span class="eyebrow"><i></i>II CSE F mini project  |  DS + OOPS</span>
+    <p class="kicker">II CSE F mini project, DS and OOPS</p>
     <h1>PG Accommodation Management System</h1>
     <p class="lede">A Java app for the owner or warden of a PG hostel. It tracks rooms and beds, registers tenants, bills rent and mess every month, records payments, and shows who still has to pay. Everything is stored live in MySQL.</p>
     <div class="cta">
@@ -178,7 +252,8 @@ svg text{fill:#FFFFFF !important}
     <div class="facts">
       <span class="fact">Java 8+</span><span class="fact">JDBC</span><span class="fact">MySQL</span><span class="fact">Swing GUI + console</span><span class="fact">DS: Array</span>
     </div>
-    <div class="shot"><img src="gui-dashboard.png?v=4" alt="Dashboard of the app: occupancy, tenants, collected and pending cards, a bed map for each room, a collection ring, a six-month bar chart and the list of tenants who still owe this month." width="1320" height="812"></div>
+    <div class="shot"><img src="gui-dashboard.png?v=7" alt="Dashboard of the app: occupancy, tenants, collected and pending cards, a bed map for each room, a collection ring, a six-month bar chart and the list of tenants who still owe this month." width="1320" height="812"></div>
+  </div>
   </div>
 
   <section id="features">
@@ -233,7 +308,7 @@ svg text{fill:#FFFFFF !important}
         </table>
       </div>
       <div class="gallery" style="margin-top:22px">
-        <figure><img src="gui-settings.png?v=4" alt="Settings page: fields for PG name, tagline, owner name and footer line; the sidebar shows the new name Sri Murugan PG." loading="lazy" width="1320" height="812"><figcaption><b>Settings</b>Rename the PG; the sidebar and window title change at once.</figcaption></figure>
+        <figure><img src="gui-settings.png?v=7" alt="Settings page: fields for PG name, tagline, owner name and footer line; the sidebar shows the new name Sri Murugan PG." loading="lazy" width="1320" height="812"><figcaption><b>Settings</b>Rename the PG; the sidebar and window title change at once.</figcaption></figure>
         <figure><img src="gui-edit-payment.png?v=4" alt="Edit payment form: receipt picker, amount, mode, paid on date, note, and a Delete this receipt checkbox." loading="lazy" width="497" height="386"><figcaption><b>Edit payment</b>Pick a receipt, fix it, or delete it.</figcaption></figure>
       </div>
     </div>
@@ -246,13 +321,13 @@ svg text{fill:#FFFFFF !important}
       <div class="states" aria-label="How payment states are shown">
         <span class="pill" style="border-color:var(--cyan);background:#0B5E68"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>PAID: tick</span>
         <span class="pill" style="border-color:var(--amber);background:#7A3A0C"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M7 2a5 5 0 0 0 0 10z" fill="#fff"/></svg>PARTIAL: half circle</span>
-        <span class="pill" style="border-color:var(--magenta);background:#6A1A55"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#fff" stroke-width="2"/></svg>UNPAID: empty circle</span>
+        <span class="pill" style="border-color:var(--magenta);background:#7F1D3A"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#fff" stroke-width="2"/></svg>UNPAID: empty circle</span>
       </div>
       <div class="gallery" style="margin-top:22px">
-        <figure><img src="gui-rooms.png?v=4" alt="Rooms page with room cards; room 101 is selected with a gold outline and the word SELECTED." loading="lazy" width="1320" height="812"><figcaption><b>Rooms</b>Each room is a card. A taken bed is filled; a free bed is an outline.</figcaption></figure>
-        <figure><img src="gui-tenants.png?v=4" alt="Tenants page: a search box and a table with initials avatars and ACTIVE status pills." loading="lazy" width="1320" height="812"><figcaption><b>Tenants</b>Search filters as you type. Register, shift, change plan, check out.</figcaption></figure>
-        <figure><img src="gui-rent.png?v=4" alt="Rent page: billed, collected and pending cards above a dues table with UNPAID and PARTIAL pills." loading="lazy" width="1320" height="812"><figcaption><b>Rent</b>Billed, collected and pending for the month, with the most pending first.</figcaption></figure>
-        <figure><img src="gui-mess.png?v=4" alt="Mess page: four plan cards with bowl icons and tenant counts, and the weekly menu table." loading="lazy" width="1320" height="812"><figcaption><b>Mess</b>Plan cards with headcount, and the weekly menu with today marked.</figcaption></figure>
+        <figure><img src="gui-rooms.png?v=7" alt="Rooms page with room cards; room 101 is selected with a gold outline and the word SELECTED." loading="lazy" width="1320" height="812"><figcaption><b>Rooms</b>Each room is a card. A taken bed is filled; a free bed is an outline.</figcaption></figure>
+        <figure><img src="gui-tenants.png?v=7" alt="Tenants page: a search box and a table with initials avatars and ACTIVE status pills." loading="lazy" width="1320" height="812"><figcaption><b>Tenants</b>Search filters as you type. Register, shift, change plan, check out.</figcaption></figure>
+        <figure><img src="gui-rent.png?v=7" alt="Rent page: billed, collected and pending cards above a dues table with UNPAID and PARTIAL pills." loading="lazy" width="1320" height="812"><figcaption><b>Rent</b>Billed, collected and pending for the month, with the most pending first.</figcaption></figure>
+        <figure><img src="gui-mess.png?v=7" alt="Mess page: four plan cards with bowl icons and tenant counts, and the weekly menu table." loading="lazy" width="1320" height="812"><figcaption><b>Mess</b>Plan cards with headcount, and the weekly menu with today marked.</figcaption></figure>
         <figure><img src="gui-register-form.png?v=4" alt="Register a tenant form with fields for name, mobile, email, gender, occupation, room, mess plan, joining date and deposit." loading="lazy" width="512" height="515"><figcaption><b>Register form</b>The room list offers only rooms with a free bed. A wrong entry shows a message and keeps what you typed.</figcaption></figure>
         <figure><img src="gui-statement.png?v=4" alt="Statement pop-up for a tenant: month-by-month bill, paid, pending and status, followed by receipts." loading="lazy" width="740" height="391"><figcaption><b>Statement</b>Month by month from joining, with every receipt listed.</figcaption></figure>
       </div>
@@ -324,7 +399,61 @@ svg text{fill:#FFFFFF !important}
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js" integrity="sha384-9EQoUIJYrv09/oYhSxnw1VpLcfPw3BM9dE7+D/3wGUPeLLa7F9Z6OAoD+i/M6FK9" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" integrity="sha384-L0sjdcIWJ156WmvbxIBHx79j1WrCqANCyw456nl/aPWSYiHNywEU2VIAcbSJeIiX" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
 <script>
+// Motion is extra: the page reads fine if a CDN, WebGL or motion is unavailable.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try {
+    if (window.VANTA) VANTA.NET({ el: '#vanta', color: 0x6f5f2a, backgroundColor: 0x061418,
+      points: 7, maxDistance: 20, spacing: 20, mouseControls: true, touchControls: false, gyroControls: false });
+  } catch (e) { /* no WebGL: the plain background stays */ }
+  if (!window.Lenis) return;
+  var lenis = new Lenis(), shot = document.querySelector('.shot');
+  function tilt() {
+    var t = Math.max(0, Math.min(1, shot.getBoundingClientRect().top / innerHeight));
+    shot.style.setProperty('--tilt', (t * 10).toFixed(2) + 'deg');
+  }
+  document.documentElement.classList.add('lenis');
+  lenis.on('scroll', tilt);
+  tilt();
+  requestAnimationFrame(function raf(time) { lenis.raf(time); requestAnimationFrame(raf); });
+
+  // Page transition: the old view falls back, the chosen section swings in.
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      var jump = function () { lenis.resize(); lenis.scrollTo(target, { immediate: true, force: true }); };
+      if (document.startViewTransition) document.startViewTransition(jump); else lenis.scrollTo(target);
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  });
+
+  // Cards rise into place once, then lean toward the pointer.
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('pre'); seen.unobserve(x.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.card, figure, .step').forEach(function (el) {
+    el.classList.add('tilt', 'pre');
+    seen.observe(el);
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    el.addEventListener('pointerleave', function () { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  });
+})();
+
 document.querySelectorAll('.copy').forEach(function (b) {
   b.addEventListener('click', function () {
     var text = b.previousElementSibling.textContent;

@@ -44,12 +44,15 @@ public class MainWindow extends JFrame {
 
     private final CardLayout cards = new CardLayout();
     private final JPanel content = new JPanel(cards);
+    private final PageTransition transition = new PageTransition();
+    private final javax.swing.JLayer<JComponent> stage = new javax.swing.JLayer<JComponent>(content, transition);
+    private int shown = -1;
     private final Screen[] screens = {
         new DashboardPanel(), new RoomsPanel(), new TenantsPanel(), new RentPanel(), new MessPanel(),
         new SettingsPanel(this::applySettings)
     };
     private final JLabel appName = Ui.heading("PG Manager");
-    private final JLabel appTag = Ui.small("ACCOMMODATION");
+    private final JLabel appTag = Ui.small("Accommodation");
     private final JLabel ownerName = Ui.bold("");
     private final JLabel ownerLine = Ui.small("");
     private final JButton[] nav = new JButton[PAGES.length];
@@ -73,7 +76,7 @@ public class MainWindow extends JFrame {
         titles.setOpaque(false);
         pageTitle.setFont(Theme.HERO);
         titles.add(pageTitle, BorderLayout.NORTH);
-        titles.add(new RainbowLine(), BorderLayout.CENTER);
+        titles.add(new AccentLine(), BorderLayout.CENTER);
         titles.add(pageSub, BorderLayout.SOUTH);
         header.add(titles, BorderLayout.WEST);
         RoundPanel date = new RoundPanel(new BorderLayout(), 14);
@@ -92,7 +95,7 @@ public class MainWindow extends JFrame {
         for (int i = 0; i < PAGES.length; i++) {
             content.add((JComponent) screens[i], PAGES[i]);
         }
-        main.add(content, BorderLayout.CENTER);
+        main.add(stage, BorderLayout.CENTER);
         add(main, BorderLayout.CENTER);
 
         setMinimumSize(new Dimension(1180, 760));
@@ -108,9 +111,9 @@ public class MainWindow extends JFrame {
             com.pgms.service.SettingsService s = new com.pgms.service.SettingsService();
             String name = s.get(com.pgms.service.SettingsService.PG_NAME);
             appName.setText(name);
-            appTag.setText(s.get(com.pgms.service.SettingsService.PG_TAGLINE).toUpperCase());
+            appTag.setText(s.get(com.pgms.service.SettingsService.PG_TAGLINE));
             ownerName.setText(s.get(com.pgms.service.SettingsService.OWNER_NAME));
-            ownerLine.setText(s.get(com.pgms.service.SettingsService.OWNER_LINE).toUpperCase());
+            ownerLine.setText(s.get(com.pgms.service.SettingsService.OWNER_LINE));
             setTitle(name + " - PG Accommodation Management System");
         } catch (Exception e) {
             Ui.problem(this, e);
@@ -124,8 +127,7 @@ public class MainWindow extends JFrame {
             @Override
             protected void paintComponent(Graphics g0) {
                 Graphics2D g = (Graphics2D) g0;
-                g.setPaint(new GradientPaint(0, 0, new java.awt.Color(0x1B1250), 0, getHeight(),
-                        new java.awt.Color(0x3A1670)));
+                g.setColor(Theme.BG2);
                 g.fillRect(0, 0, getWidth(), getHeight());
                 g.setColor(Theme.LINE2);
                 g.fillRect(getWidth() - 1, 0, 1, getHeight());
@@ -164,7 +166,7 @@ public class MainWindow extends JFrame {
 
         RoundPanel footer = new RoundPanel(new GridLayout(4, 1, 0, 2), 16);
         footer.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
-        JLabel db = Ui.small("DATABASE");
+        JLabel db = Ui.small("Database");
         db.setIcon(Ui.icon("db", 14));
         db.setIconTextGap(8);
         footer.add(db);
@@ -188,17 +190,21 @@ public class MainWindow extends JFrame {
         pageSub.setText(SUBTITLES[page]);
         cards.show(content, PAGES[page]);
         screens[page].refresh();
+        if (shown >= 0 && shown != page) {
+            transition.play(stage);
+        }
+        shown = page;
     }
 
     Screen screen(int page) {
         return screens[page];
     }
 
-    /** A short blue-magenta-amber bar under the page title (decoration only). */
-    private static class RainbowLine extends JComponent {
+    /** A short gold bar under the page title (decoration only). */
+    private static class AccentLine extends JComponent {
         private static final long serialVersionUID = 1L;
 
-        RainbowLine() {
+        AccentLine() {
             setPreferredSize(new Dimension(120, 10));
         }
 
@@ -206,14 +212,13 @@ public class MainWindow extends JFrame {
         protected void paintComponent(Graphics g0) {
             Graphics2D g = (Graphics2D) g0.create();
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setPaint(new java.awt.LinearGradientPaint(0, 0, 120, 0, new float[] {0f, 0.5f, 1f},
-                    new java.awt.Color[] {Theme.BLUE, Theme.MAGENTA, Theme.AMBER}));
-            g.fillRoundRect(0, 2, 120, 5, 5, 5);
+            g.setColor(Theme.GOLD);
+            g.fillRoundRect(0, 3, 48, 3, 3, 3);
             g.dispose();
         }
     }
 
-    /** The "PG" logo: a magenta-to-blue rounded square with white letters and a gold bar. */
+    /** The "PG" logo: a blue rounded square with white letters and a gold bar. */
     private static class LogoMark extends JComponent {
         private static final long serialVersionUID = 1L;
 
@@ -226,7 +231,7 @@ public class MainWindow extends JFrame {
             Graphics2D g = (Graphics2D) g0.create();
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            g.setPaint(new GradientPaint(0, 0, Theme.MAGENTA, 44, 44, Theme.BLUE));
+            g.setColor(Theme.BLUE);
             g.fillRoundRect(0, 0, 44, 44, 14, 14);
             g.setColor(Theme.GOLD);
             g.fillRoundRect(8, 34, 28, 4, 4, 4);

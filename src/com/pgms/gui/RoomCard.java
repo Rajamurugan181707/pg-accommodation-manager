@@ -71,7 +71,7 @@ public class RoomCard extends JComponent {
         java.awt.Shape old = g.getClip();
         g.clip(new java.awt.geom.RoundRectangle2D.Float(1, 1, w - 3, h - 3, 18, 18));
         g.setPaint(new GradientPaint(0, 0, band[0], w, 0, band[1]));
-        g.fillRect(0, 0, w, 56);
+        g.fillRect(0, 0, w, 6);
         g.setClip(old);
         if (selected) {
             g.setColor(Theme.MAGENTA);
@@ -83,6 +83,8 @@ public class RoomCard extends JComponent {
         g.drawRoundRect(1, 1, w - 3, h - 3, 18, 18);
 
         // room number
+        Glass.sheen(g, w, h, 18);
+
         g.setColor(Theme.INK);
         g.setFont(Theme.TITLE);
         g.drawString(room.getRoomNo(), 18, 42);
@@ -132,7 +134,7 @@ public class RoomCard extends JComponent {
         fm = g.getFontMetrics();
         int pw = fm.stringWidth(word) + 22;
         int px = w - pw - 16;
-        g.setColor(room.isFull() ? new java.awt.Color(0x3A3270) : new java.awt.Color(0x0B5E68));
+        g.setColor(room.isFull() ? new java.awt.Color(0x245059) : new java.awt.Color(0x0B5E68));
         g.fillRoundRect(px, h - 40, pw, 26, 26, 26);
         g.setColor(room.isFull() ? Theme.STEEL : Theme.CYAN);
         g.drawRoundRect(px, h - 40, pw, 26, 26, 26);

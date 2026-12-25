@@ -67,7 +67,7 @@ public class OccupancyChart extends JPanel {
             FontMetrics fm = g.getFontMetrics();
             int pw = fm.stringWidth(word) + 20;
             int px = w - pw - 4;
-            g.setColor(r.isFull() ? new java.awt.Color(0x3A3270) : new java.awt.Color(0x0B5E68));
+            g.setColor(r.isFull() ? new java.awt.Color(0x245059) : new java.awt.Color(0x0B5E68));
             g.fillRoundRect(px, y + 4, pw, 22, 22, 22);
             g.setColor(r.isFull() ? Theme.STEEL : Theme.CYAN);
             g.setStroke(new BasicStroke(1.3f));

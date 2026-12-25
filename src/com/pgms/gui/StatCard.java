@@ -1,7 +1,6 @@
 package com.pgms.gui;
 
 import javax.swing.JComponent;
-import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -46,27 +45,22 @@ public class StatCard extends JComponent {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         int w = getWidth();
         int h = getHeight();
-        g.setPaint(new GradientPaint(0, 0, from, w, h, to));
+        g.setPaint(new GradientPaint(0, 0, Theme.PANEL2, 0, h, Theme.PANEL));
         g.fillRoundRect(0, 0, w - 1, h - 1, 20, 20);
-        // soft light circles for depth (graphics only)
-        java.awt.Shape old = g.getClip();
-        g.clip(new java.awt.geom.RoundRectangle2D.Float(0, 0, w - 1, h - 1, 20, 20));
-        g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.12f));
-        g.setColor(Color.WHITE);
-        g.fillOval(w - 90, -40, 150, 150);
-        g.fillOval(w - 40, h - 50, 90, 90);
-        g.setComposite(AlphaComposite.SrcOver);
-        g.setClip(old);
-
+        g.setColor(Theme.LINE);
+        g.drawRoundRect(0, 0, w - 1, h - 1, 20, 20);
         // icon badge
         int d = 40;
-        g.setColor(new Color(255, 255, 255, 50));
-        g.fillOval(w - d - 16, 16, d, d);
+        g.setColor(from.brighter());
+        g.setStroke(new java.awt.BasicStroke(2f));
+        g.drawOval(w - d - 16, 16, d, d);
         Icons.of(icon, 20, Theme.INK).paintIcon(this, g, w - d - 16 + 10, 26);
+
+        Glass.sheen(g, w, h, 20);
 
         g.setColor(Theme.INK);
         g.setFont(Theme.SMALL);
-        g.drawString(title.toUpperCase(), 18, 32);
+        g.drawString(title, 18, 32);
         g.setFont(Theme.BIG);
         FontMetrics fm = g.getFontMetrics();
         while (fm.stringWidth(value) > w - 36 && g.getFont().getSize() > 16) {
@@ -80,7 +74,7 @@ public class StatCard extends JComponent {
             int bw = w - 36;
             g.setColor(new Color(255, 255, 255, 60));
             g.fillRoundRect(18, 106, bw, 8, 8, 8);
-            g.setColor(Theme.INK);
+            g.setColor(from.brighter());
             g.fillRoundRect(18, 106, (int) Math.max(8, bw * Math.min(1, progress)), 8, 8, 8);
         }
         g.dispose();

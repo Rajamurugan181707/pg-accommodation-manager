@@ -108,7 +108,7 @@ public class PgTable extends JTable {
             String column = t.getColumnName(col);
             pill = PILLS.contains(text);
             avatar = NAME_COLUMNS.contains(column) && !text.isEmpty();
-            rowColor = selected ? new Color(0x4B3BA8) : row == hoverRow ? Theme.HOVER : (row % 2 == 0 ? Theme.BG2 : Theme.PANEL);
+            rowColor = selected ? new Color(0x2F6B78) : row == hoverRow ? Theme.HOVER : (row % 2 == 0 ? Theme.BG2 : Theme.PANEL);
             setOpaque(false);
             setForeground(Theme.INK);
             setFont(selected || avatar ? Theme.BOLD : Theme.BODY);
@@ -162,8 +162,8 @@ public class PgTable extends JTable {
             boolean good = "PAID".equals(text) || "ACTIVE".equals(text);
             Color edge = good ? Theme.CYAN : "LEFT".equals(text) ? Theme.STEEL
                     : "PARTIAL".equals(text) ? Theme.AMBER : Theme.MAGENTA;
-            Color fill = good ? new Color(0x0B5E68) : "LEFT".equals(text) ? new Color(0x3A3270)
-                    : "PARTIAL".equals(text) ? new Color(0x7A3A0C) : new Color(0x6A1A55);
+            Color fill = good ? new Color(0x0B5E68) : "LEFT".equals(text) ? new Color(0x245059)
+                    : "PARTIAL".equals(text) ? new Color(0x7A3A0C) : new Color(0x7F1D3A);
             g.setColor(fill);
             g.fillRoundRect(x, y, pw, ph, ph, ph);
             g.setColor(edge);

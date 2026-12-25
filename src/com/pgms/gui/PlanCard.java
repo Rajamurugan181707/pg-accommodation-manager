@@ -55,15 +55,18 @@ public class PlanCard extends JComponent {
         int w = getWidth();
         int h = getHeight();
         Color[] gr = Theme.GRADS[gradient % Theme.GRADS.length];
-        g.setPaint(new GradientPaint(0, 0, gr[0], w, h, gr[1]));
+        g.setPaint(new GradientPaint(0, 0, Theme.PANEL2, 0, h, Theme.PANEL));
         g.fillRoundRect(0, 0, w - 1, h - 1, 18, 18);
         java.awt.Shape old = g.getClip();
         g.clip(new java.awt.geom.RoundRectangle2D.Float(0, 0, w - 1, h - 1, 18, 18));
-        g.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.12f));
-        g.setColor(Color.WHITE);
-        g.fillOval(w - 80, -50, 140, 140);
-        g.setComposite(java.awt.AlphaComposite.SrcOver);
+        g.setColor(gr[0]);
+        g.fillRect(0, 0, w, 5);
         g.setClip(old);
+
+        g.setColor(Theme.LINE2);
+        g.drawRoundRect(0, 0, w - 1, h - 1, 18, 18);
+
+        Glass.sheen(g, w, h, 18);
 
         g.setColor(Theme.INK);
         g.setFont(Theme.H2);

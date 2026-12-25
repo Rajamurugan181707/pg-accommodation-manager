@@ -68,7 +68,7 @@ public class PgButtonUI extends BasicButtonUI {
 
         if ("primary".equals(kind)) {
             Color ca = down ? Theme.BTN_A.darker() : hover ? Theme.BTN_A.brighter() : Theme.BTN_A;
-            Color cb = down ? Theme.BTN_B.darker() : hover ? Theme.BTN_B.brighter() : Theme.BTN_B;
+            Color cb = ca;
             g.setPaint(new java.awt.GradientPaint(0, 0, ca, w, h, cb));
             g.fillRoundRect(0, 0, w, h, arc, arc);
         } else if ("navOn".equals(kind)) {
